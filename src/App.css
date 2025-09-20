@@ -1,38 +1,187 @@
-.App {
-  text-align: center;
+/* Global styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* App container */
+.app-wrapper {
+  padding: 0 200px; /* Desktop left-right margin */
+  box-sizing: border-box;
+  height: 100vh;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app {
   display: flex;
-  flex-direction: column;
+  height: 100vh;
+}
+
+/* Scrollable container */
+.scroll-container {
+  flex: 1;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  position: relative;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sections */
+.section {
+  padding: 40px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  position: relative;
+  border-bottom: 1px solid #ccc;
+  color: #000;
+}
+.text-block h2, .text-image-block .text-left h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.text-block p, .text-image-block .text-left p {
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+.image-block {
+  width: 100%;
+}
+.text-image-block {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+}
+.text-image-block .text-left {
+  flex: 1;
+}
+.text-image-block .image-right {
+  flex: 1;
+  height: 100%;
 }
 
-.App-link {
-  color: #61dafb;
+/* Progress bar */
+.progress-bar {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  z-index: 9999;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  cursor: default;
+}
+.progress-bar.visible {
+  opacity: 1;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Each segment container holds the label + bar */
+.progress-segment-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+/* Labels positioned to the left of the bar */
+.segment-label {
+  font-size: 0.65rem;
+  color: #666;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* Don't block dragging */
+  text-align: right;
+  margin-right: 5px;
+  font-weight: bold;
+  font-family: "Poppins";
+}
+.progress-bar:hover .segment-label,
+.progress-bar:focus-within .segment-label {
+  opacity: 1;
+}
+.segment-label.active {
+  font-weight: bold;
+  color: #0089D0;
+}
+
+/* Currently active section title on top */
+.active-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: right;
+  color: #0089D0;
+}
+
+/* Thin vertical progress bar */
+.progress-segment {
+  width: 10px;
+  height: 100%;
+  background: #ccc;
+  position: relative;
+  border-radius: 0px;
+  overflow: hidden;
+}
+
+/* Fill inside segment */
+.segment-fill {
+  width: 100%;
+  background: #0089D0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0%;
+  transition: height 0.2s ease;
+}
+
+/* Burger menu for mobile */
+.burger-menu {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  font-size: 1.5rem;
+  z-index: 10000;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Hide burger menu on desktop */
+@media (min-width: 769px) {
+  .burger-menu {
+    display: none;
   }
-  to {
-    transform: rotate(360deg);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .progress-bar {
+    top: 60px; /* below burger menu */
+    height: calc(90vh - 60px);
+    transform: none;
+  }
+  .progress-bar {
+    opacity: 0;
+  }
+  .progress-bar.visible {
+    opacity: 1;
+  }
+  .app-wrapper {
+    padding: 0 100px; /* reduce left-right margin */
   }
 }
